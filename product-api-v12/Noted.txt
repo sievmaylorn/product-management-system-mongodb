@@ -1,0 +1,30 @@
+-php artisan install:api //install api.php route
+-composer require mongodb/laravel-mongodb //install mongodb package
+
+DB_CONNECTION=mongodb
+DB_URI="mongodb://127.0.0.1:27017"
+DB_DATABASE=database_name
+
+Check config/database.php and add : 
+'mongodb' => [
+    'driver' => 'mongodb',
+    'dsn' => env('DB_URI'),
+    'database' => env('DB_DATABASE'),
+],
+--------------------------------------------------------
+Flow Cart order checkout :
+
+[ Cart (items & total) ] 
+       ↓
+[ 1. Checkout Endpoint ] → Validates Cart, Stock, Address & Payment Status
+       ↓
+[ 2. Create Order ] → Saves Order Document in MongoDB
+       ↓
+[ 3. Stock Reduction ] → Decrements 'stock' on ordered Products
+       ↓
+[ 4. Clear Cart ] → Empties the User's Cart
+       ↓
+[ 5. Order Tracking / History ] → User views Order details & status
+
+----------------------------------------------------------
+php artisan config:publish cors
